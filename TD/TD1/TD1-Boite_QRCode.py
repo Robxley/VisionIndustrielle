@@ -4,21 +4,21 @@
 # Énoncé du TD : [TD1-Boite_QRCODE.pdf](TD1-Boite_QRCODE.pdf)
 # 
 # Résumé :  
-# Un industriel fait appel à vos talents en vision industrielle pour moderniser son entreprise. Il vous invite à venir visiter sa chaîne de production. Il vous présente un poste de travail où des boîtes en carton équipées de QR code sont scannées manuellement par un opérateur. L'industriel vous demande s'il est possible d'utiliser une caméra linéaire sur le tapis roulant convoyant les cartons pour automatiser le scan des QR Codes. 
+# Un industriel fait appel à vos talents en vision industrielle pour moderniser son entreprise. Il vous invite à venir visiter sa chaîne de production. Il vous présente un poste de travail où des boîtes en carton équipées de QR Codes sont scannées manuellement par un opérateur. L'industriel vous demande s'il est possible d'utiliser une caméra linéaire sur le tapis roulant convoyant les cartons pour automatiser le scan des QR Codes. 
 # 
-# Après discussion avec l'ingénieur de production, voici les informations obtenues pour identifier les éléments nécessaires à l'identification d'une caméra linéaire répondant au besoin :
+# Après discussion avec l'ingénieur de production, voici les informations obtenues pour déterminer les éléments nécessaires au choix d'une caméra linéaire répondant au besoin :
 # (Les informations obtenues sur le système sont les réponses de la question B de [TD1-Boite_QRCODE.pdf](TD1-Boite_QRCODE.pdf))
 # 
 # 1. Informations sur les boîtes à scanner :
-#     - boîte de dimensions : 40x30 cm².
+#     - boîte de dimensions : 40 × 30 cm.
 #     - les boîtes avancent sur le tapis roulant suivant la longueur de 40 cm.
 #     - la distance entre deux boîtes sur le tapis est de 5 cm.
-# 2. Informations sur le QR CODE :
-#     - le QR CODE V2 a une dimension de 2x2 cm².  
-#     - la grille d'encodage du QR CODE est de 25x25 éléments.  
+# 2. Informations sur le QR Code :
+#     - le QR Code V2 a une dimension de 2 × 2 cm.  
+#     - la grille d'encodage du QR Code est de 25 × 25 éléments.  
 # 3. Informations de production :
-#     - la cadence de production est de 35 boîtes pour une minute.
-#     - La caméra linéaire scanne ligne par ligne la boîte dans sa largeur de 30 cm.
+#     - la cadence de production est de 35 boîtes par minute.
+#     - la caméra linéaire scanne ligne par ligne la boîte dans sa largeur de 30 cm.
 #     - la boîte se déplace dans le sens de sa longueur (40 cm) sous la caméra.
 # 
 
@@ -28,9 +28,9 @@ dim1_box_cm = 40        # longueur 40 cm
 dim2_box_cm = 30        # largeur 30 cm
 box_gap_cm = 5          # distance entre les boîtes 5 cm
 
-#Informations sur le QR code
-dim_qr_code_cm = 2      # taille du QR code 2x2 cm²
-qr_code_grid = 25       # grille 25x25
+# Informations sur le QR Code
+dim_qr_code_cm = 2      # taille du QR Code 2 × 2 cm
+qr_code_grid = 25       # grille 25 × 25
 
 #Cadence
 cadence_box = 35        # unité
@@ -76,11 +76,11 @@ pixels_v2 = pixels_v2 * coef_C                     # on multiplie ce nombre de p
 print("Nombre de pixels pour le capteur (v2): ", pixels_v2)
 
 # %% [markdown]
-# **Question 4** : Combien de lignes (ou images) sont nécessaires pour scanner une boîte.
+# **Question 4** : Combien de lignes (ou images) sont nécessaires pour scanner une boîte ?
 
 # %%
 # calcul similaire à la question 3 sur la longueur de la boîte.
-line_scan_count = (dim1_box_cm / min_size_to_detect)  # largeur divisée par le plus petit élément
+line_scan_count = (dim1_box_cm / min_size_to_detect)  # longueur divisée par le plus petit élément
 line_scan_count = int(line_scan_count * coef_C)  # on multiplie ce nombre par le facteur de sécurité
 print("Nombre de lignes nécessaires au scan d'une boîte (en tenant compte du facteur de sécurité) :", line_scan_count)
 
@@ -114,12 +114,12 @@ time_to_scan_one_line = time_to_scan_one_box / line_scan_count # ou 1 / fps
 print("Le temps pour scanner une ligne (sec) :", time_to_scan_one_line, "(ou 1/fps :", 1/fps,")")
 image_transfert_time_sec = 0.0005               
 max_integration_time = time_to_scan_one_line - image_transfert_time_sec
-print("Le temps d'intégration ne doit pas dépasser (seconde) :", max_integration_time)
+print("Le temps d'intégration ne doit pas dépasser (secondes) :", max_integration_time)
 print("Le temps d'intégration ne doit pas dépasser (millisecondes) :", max_integration_time * 1000)
 
 
 # %% [markdown]
-# **Question 8** : Une fois la boîte entièrement scannée, le traitement d’image pour détecter et lire le QR Code prend 0.20 s. Vérifiez si ce temps de calcul est suffisant pour suivre la cadence de production.
+# **Question 8** : Une fois la boîte entièrement scannée, le traitement d’image pour détecter et lire le QR Code prend 0,20 s. Vérifiez si ce temps de calcul est suffisant pour suivre la cadence de production.
 
 # %%
  # Le calcul doit être plus rapide que le temps écoulé entre deux boîtes
@@ -144,22 +144,22 @@ else:
 # ```dim1_box_cm = 30```        
 # ```dim2_box_cm = 40```  
 # 
-# Puis, ré-executer l'ensemble des cellules de codes en cliquant sur ```>> Exécuter Tout``` (en haut de votre Notebook).
-# Vous devez obtenir à la question 8:  
+# Puis, réexécutez l'ensemble des cellules de code en cliquant sur ```>> Exécuter Tout``` (en haut de votre Notebook).
+# Vous devez obtenir à la question 8 :  
 # 
 # ```Le temps écoulé entre deux boîtes est plus long que le temps de calcul. Tout est OK ! 😊👍```
 # 
 # 
 # 2. On peut poser le QR Code toujours au même endroit sur la boîte.  
-# Le temps restant pour le calcul est alors le temps écoulé entre 2 QR Code.  
+# Le temps restant pour le calcul est alors le temps écoulé entre 2 QR Codes.  
 # Soit le temps pour parcourir la distance suivante :  
 # 
-# ```l'espace entre 2 boîtes (5cm) + la longueur d'une boîte (40cm) - la taille du QR Code (2cm)```.
+# ```l'espace entre 2 boîtes (5 cm) + la longueur d'une boîte (40 cm) - la taille du QR Code (2 cm)```.
 # 
 # 3. Utiliser une caméra matricielle qui se déclenche (à l'aide d'un capteur/trigger) lorsque la caméra est positionnée au milieu de la boîte.
 # Soit le temps pour parcourir la distance suivante :  
 # 
-# ```l'espace entre 2 boîtes (5cm) + la longueur d'une boîte (40cm)```.
+# ```l'espace entre 2 boîtes (5 cm) + la longueur d'une boîte (40 cm)```.
 # 
 # Un schéma peut aider à visualiser ces différentes solutions.
 # 

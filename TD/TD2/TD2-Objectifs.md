@@ -8,7 +8,7 @@
 
 - Mon sapin mesure **18 m** de hauteur.
 - Le sapin a une hauteur de **90 pixels** dans l'image.
-- La focale **F** est de **8 mm**.
+- La focale **f** est de **25 mm**.
 - La taille d'un pixel du capteur est de **5,5 µm** (0,0055 mm).
 
 **Question a** : Calculer la précision (la résolution spatiale) d'un pixel.
@@ -30,16 +30,16 @@
 
 **Question b** : Calculer le grandissement γ.
 
-**Question c** : Calculer la focale f' nécessaire pour disposer la caméra à moins de 120 cm.
+**Question c** : Calculer la focale f nécessaire pour disposer la caméra à moins de 120 cm.
 
-**Question d** : Choisissez la meilleure focale dans la liste suivante : **8, 12, 16, 25, 35, 50 mm** (focales classiquement proposées chez les constructeurs).
+**Question d** : Choisissez la meilleure focale dans la liste suivante : **8, 12, 16, 25, 35, 50 mm** (focales classiquement proposées chez les constructeurs). Calculer la position de la caméra avec la focale retenue.
 
 ---
 
 ## Formules utiles
 
-- **Grandissement** : γ = A'B' / AB = (taille image capteur) / (taille objet)
-- **Formule de conjugaison de Descartes** : 1/OA' − 1/OA = 1/f'
+- **Grandissement** : γ = A'B' / AB = OA' / OA = (taille image capteur) / (taille objet)
+- **Formule de conjugaison de Descartes** (en distances positives) : 1/f = 1/OA' + 1/OA *(en valeurs algébriques : 1/OA' − 1/OA = 1/OF')*
 - **Distance de travail** : OA = f × (1/γ + 1)
 
 ## Fichiers associés

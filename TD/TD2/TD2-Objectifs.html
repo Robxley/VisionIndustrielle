@@ -7518,10 +7518,10 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="TD2---Les-objectifs-des-cam%C3%A9ras">TD2 - Les objectifs des caméras<a class="anchor-link" href="#TD2---Les-objectifs-des-cam%C3%A9ras">¶</a></h2><p><em><strong>(correction des questions du cours sur les objectifs des caméras)</strong></em></p>
-<h3 id="Probl%C3%A8me-1-:-Il-est-loin-mon-sapin-?">Problème 1 : Il est loin mon sapin ?<a class="anchor-link" href="#Probl%C3%A8me-1-:-Il-est-loin-mon-sapin-?">¶</a></h3><p>Mon sapin mesure 18m de hauteur.<br/>
+<h3 id="Probl%C3%A8me-1-:-Il-est-loin-mon-sapin-?">Problème 1 : Il est loin mon sapin ?<a class="anchor-link" href="#Probl%C3%A8me-1-:-Il-est-loin-mon-sapin-?">¶</a></h3><p>Mon sapin mesure 18 m de hauteur.<br/>
 Le sapin a une hauteur de 90 pixels dans l'image.<br/>
-La focale F est de 8mm.<br/>
-La taille d’un pixel du capteur est de  5,5µm (0.0055mm).</p>
+La focale f est de 25 mm.<br/>
+La taille d’un pixel du capteur est de 5,5 µm (0,0055 mm).</p>
 </div>
 </div>
 </div>
@@ -7534,7 +7534,7 @@ La taille d’un pixel du capteur est de  5,5µm (0.0055mm).</p>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">sapin_mm</span> <span class="o">=</span> <span class="mi">18000</span>            <span class="c1"># hauteur du sapin en mm</span>
-<span class="n">image_sapin_px</span> <span class="o">=</span> <span class="mi">90</span>         <span class="c1"># hauteur du sapin en pixel</span>
+<span class="n">image_sapin_px</span> <span class="o">=</span> <span class="mi">90</span>         <span class="c1"># hauteur du sapin en pixels</span>
 <span class="n">focale_mm</span> <span class="o">=</span> <span class="mi">25</span>              <span class="c1"># focale de l'objectif en mm</span>
 <span class="n">dim_pixel_mm</span> <span class="o">=</span> <span class="mf">0.0055</span>       <span class="c1"># dimension d'un pixel en mm</span>
 </pre></div>
@@ -7641,9 +7641,9 @@ La résolution spatiale de l'image (ou précision) est (m/pixel): 0.2
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">distance_OA</span> <span class="o">=</span> <span class="n">focale_mm</span> <span class="o">*</span> <span class="p">(</span> <span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">grandissement</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Le sapin est situé à en (mm): "</span><span class="p">,</span> <span class="n">distance_OA</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Le sapin est situé à en (m): "</span><span class="p">,</span> <span class="n">distance_OA</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">distance_OA</span> <span class="o">=</span> <span class="n">focale_mm</span> <span class="o">*</span> <span class="p">((</span><span class="mi">1</span> <span class="o">/</span> <span class="n">grandissement</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Distance du sapin par rapport à la caméra (mm) :"</span><span class="p">,</span> <span class="n">distance_OA</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Distance du sapin par rapport à la caméra (m) :"</span><span class="p">,</span> <span class="n">distance_OA</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7656,8 +7656,8 @@ La résolution spatiale de l'image (ou précision) est (m/pixel): 0.2
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Le sapin est situé à en (mm):  909115.9090909091
-Le sapin est situé à en (m):  909.1159090909091
+<pre>Distance du sapin par rapport à la caméra (mm) : 909115.9090909091
+Distance du sapin par rapport à la caméra (m) : 909.1159090909091
 </pre>
 </div>
 </div>
@@ -7670,13 +7670,14 @@ Le sapin est situé à en (m):  909.1159090909091
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Probl%C3%A8me-2-:-Bo%C3%AEte-avec-QR-CODE">Problème 2 : Boîte avec QR CODE<a class="anchor-link" href="#Probl%C3%A8me-2-:-Bo%C3%AEte-avec-QR-CODE">¶</a></h3><p>Une boîte de dimension 40cm x 30cm est scannée sur sa largeur de 30cm.
-Il faut au moins 750 pixels pour respecter la précision nécessaire à la lecture du QRCode.<br/>
-La hauteur maximale disponible au dessus du carton est de 120cm.<br/>
-La documentation du capteur renseigne que la taille d'un pixel est de 3,40µm (0.0034mm).</p>
-<p>a. Calculer la taille image (A’B’) de la boîte projetée sur le capteur<br/>
-b. Calculer le grandissement 𝛾<br/>
-c. Calculer la focale f’ nécessaire pour disposer la caméra à moins de 60cm.</p>
+<h3 id="Probl%C3%A8me-2-:-Bo%C3%AEte-avec-QR-Code">Problème 2 : Boîte avec QR Code<a class="anchor-link" href="#Probl%C3%A8me-2-:-Bo%C3%AEte-avec-QR-Code">¶</a></h3><p>Une boîte de dimensions 40 cm × 30 cm est scannée sur sa largeur de 30 cm.
+Il faut au moins 750 pixels pour respecter la précision nécessaire à la lecture du QR Code.<br/>
+La hauteur maximale disponible au-dessus du carton est de 120 cm.<br/>
+La documentation du capteur renseigne que la taille d'un pixel est de 3,40 µm (0,0034 mm).</p>
+<p>a. Calculer la taille image (A’B’) de la boîte projetée sur le capteur.<br/>
+b. Calculer le grandissement 𝛾.<br/>
+c. Calculer la focale f nécessaire pour disposer la caméra à moins de 120 cm.<br/>
+d. Choisir la meilleure focale et calculer la position de la caméra avec la focale retenue.</p>
 </div>
 </div>
 </div>
@@ -7782,7 +7783,7 @@ c. Calculer la focale f’ nécessaire pour disposer la caméra à moins de 60cm
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question c</strong> : Calculer la focale f’ nécessaire pour disposer la caméra à moins de 120cm.</p>
+<p><strong>Question c</strong> : Calculer la focale f nécessaire pour disposer la caméra à moins de 120 cm.</p>
 </div>
 </div>
 </div>
@@ -7795,8 +7796,8 @@ c. Calculer la focale f’ nécessaire pour disposer la caméra à moins de 60cm
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">inv_grandissement</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">grandissement</span>
-<span class="n">focale</span> <span class="o">=</span> <span class="mi">1200</span> <span class="o">/</span> <span class="p">(</span> <span class="n">inv_grandissement</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"La focale maximale ne doit pas dépasser (mm):"</span><span class="p">,</span> <span class="n">focale</span><span class="p">)</span>
+<span class="n">focale</span> <span class="o">=</span> <span class="n">hauteur_max_mm</span> <span class="o">/</span> <span class="p">(</span><span class="n">inv_grandissement</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"La focale maximale ne doit pas dépasser (mm) :"</span><span class="p">,</span> <span class="n">focale</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7809,7 +7810,7 @@ c. Calculer la focale f’ nécessaire pour disposer la caméra à moins de 60cm
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>La focale maximale ne doit pas dépasser (mm): 10.11403073872087
+<pre>La focale maximale ne doit pas dépasser (mm) : 10.11403073872087
 </pre>
 </div>
 </div>
@@ -7822,7 +7823,7 @@ c. Calculer la focale f’ nécessaire pour disposer la caméra à moins de 60cm
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question d</strong> : Choisissez la meilleure focale dans la liste suivante : 8, 12, 16, 25, 35, 50 (focales classiquement proposées chez les constructeurs).</p>
+<p><strong>Question d</strong> : Choisissez la meilleure focale dans la liste suivante : 8, 12, 16, 25, 35, 50 mm (focales classiquement proposées chez les constructeurs). Calculer la position de la caméra avec la focale retenue.</p>
 </div>
 </div>
 </div>
@@ -7836,8 +7837,8 @@ c. Calculer la focale f’ nécessaire pour disposer la caméra à moins de 60cm
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">focale</span> <span class="o">=</span> <span class="mi">8</span>
 <span class="n">position_camera_mm</span> <span class="o">=</span> <span class="p">(</span><span class="n">inv_grandissement</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">focale</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Pour une focale de </span><span class="si">{}</span><span class="s2">mm, il faut positionner la caméra à </span><span class="si">{:.2f}</span><span class="s2">mm de hauteur"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">position_camera_mm</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Pour une focale de </span><span class="si">{}</span><span class="s2">mm, il faut positionner la caméra à </span><span class="si">{:.2f}</span><span class="s2">cm de hauteur"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">position_camera_mm</span><span class="o">/</span><span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pour une focale de </span><span class="si">{}</span><span class="s2"> mm, il faut positionner la caméra à </span><span class="si">{:.2f}</span><span class="s2"> mm de hauteur"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">position_camera_mm</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pour une focale de </span><span class="si">{}</span><span class="s2"> mm, il faut positionner la caméra à </span><span class="si">{:.2f}</span><span class="s2"> cm de hauteur"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">position_camera_mm</span> <span class="o">/</span> <span class="mi">10</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7850,8 +7851,8 @@ c. Calculer la focale f’ nécessaire pour disposer la caméra à moins de 60cm
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Pour une focale de 8mm, il faut positionner la caméra à 949.18mm de hauteur
-Pour une focale de 8mm, il faut positionner la caméra à 94.92cm de hauteur
+<pre>Pour une focale de 8 mm, il faut positionner la caméra à 949.18 mm de hauteur
+Pour une focale de 8 mm, il faut positionner la caméra à 94.92 cm de hauteur
 </pre>
 </div>
 </div>

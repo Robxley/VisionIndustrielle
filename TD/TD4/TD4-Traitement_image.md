@@ -26,7 +26,7 @@ pip install jupyter opencv-python matplotlib ipykernel
 ### 1. Lecture d'une image en niveaux de gris
 
 1. Consultez la documentation de la fonction `cv2.imread` dans la documentation d'OpenCV.
-2. Utilisez `cv2.imread` pour lire l'image `../images/fruits.jpg` en mode niveaux de gris (`cv2.IMREAD_GRAYSCALE`).
+2. Utilisez `cv2.imread` pour lire l'image `images/fruits.jpg` en mode niveaux de gris (`cv2.IMREAD_GRAYSCALE`).
 3. Affichez les dimensions de l'image avec `.shape` et identifiez les indices correspondant aux lignes et colonnes.
 
 ### 2. Affichage d'une image avec Matplotlib
@@ -37,7 +37,7 @@ pip install jupyter opencv-python matplotlib ipykernel
 
 ### 3. Image en couleur
 
-1. Lisez `../images/fruits.jpg` avec `cv2.IMREAD_UNCHANGED`.
+1. Lisez `images/fruits.jpg` avec `cv2.IMREAD_UNCHANGED`.
 2. Affichez les dimensions (lignes, colonnes, canaux de couleur).
 3. Affichez l'image en couleur avec `implot`.
 4. Recherchez les différents encodages couleur (RGB, BGR, LAB, HSV, etc.).
@@ -138,7 +138,7 @@ Utilisez la fonction fournie `add_noise(img, mean, stddev, threshold)` pour brui
 
 ### 19. Application : détection de défaut — Contrôle d'ébréchure
 
-1. Chargez `../images/controle-ébrechure.jpg` et `../images/controle-ébrechure_2.jpg`.
+1. Chargez `images/controle-ebrechure.jpg` et `images/controle-ebrechure_2.jpg`.
 2. Effectuez la différence entre ces deux images.
 3. Appliquez un seuillage sur la différence.
 4. Comptez les pixels différents avec `cv2.countNonZero`.

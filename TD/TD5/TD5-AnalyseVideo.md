@@ -16,10 +16,10 @@ Ce TD porte sur l'analyse d'une **séquence vidéo** (flux d'images) afin de dé
 
 ### 1. Chargement et décimation de la vidéo
 
-Utilisez `cv2.VideoCapture` pour lire la vidéo image par image. La fonction `load_video` / `decim_video` fournie permet de :
+Utilisez `cv2.VideoCapture` pour lire la vidéo image par image. Les fonctions `load_video` et `decim_video` fournies permettent de :
 - lire chaque frame,
-- convertir éventuellement en niveaux de gris (`cv2.COLOR_BGR2GRAY`),
-- réduire la taille de moitié avec `cv2.pyrDown` (paramètre `decim`).
+- convertir éventuellement l'espace couleur (par exemple `cvtColor=cv2.COLOR_BGR2GRAY` pour les niveaux de gris),
+- réduire la taille de moitié `decim` fois avec `cv2.pyrDown` (paramètre `decim`).
 
 ### 2. Calcul du fond (image médiane)
 

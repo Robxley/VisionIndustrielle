@@ -67,7 +67,7 @@ Vous devez concevoir un système de vision pour inspecter des **gourdes décoré
 **Question 9** : Calculer la distance de travail de la caméra pour les focales 6 mm, 8 mm et 12 mm.
 > La distance maximale disponible est de 10 cm. Choisir la meilleure focale.
 
-**Question 10** : Lors d'un premier test avec un temps d'exposition Ti = 3 × 10⁻⁴ s, la valeur maximale de l'image est de 45. En supposant que la réponse de la caméra est linéaire, de combien devez-vous augmenter le temps d'exposition pour exploiter la dynamique complète du capteur 8 bits (255 niveaux) ?
+**Question 10** : Lors d'un premier test avec un temps d'exposition Ti = 1,5 × 10⁻⁴ s, la valeur maximale de l'image est de 45. En supposant que la réponse de la caméra est linéaire, de combien devez-vous augmenter le temps d'exposition pour exploiter la dynamique complète du capteur 8 bits (255 niveaux) ?
 
 **Question 11** : Est-il possible d'exploiter complètement la dynamique du capteur tout en respectant les cadences de production ? Si non, proposer une solution.
 

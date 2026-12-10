@@ -7517,7 +7517,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="TD-3-:-Application-au-contr%C3%B4le-qualit%C3%A9-d'une-gourde-d%C3%A9cor%C3%A9e">TD-3 : Application au contrôle qualité d'une gourde décorée<a class="anchor-link" href="#TD-3-:-Application-au-contr%C3%B4le-qualit%C3%A9-d'une-gourde-d%C3%A9cor%C3%A9e">¶</a></h3><p>Vous devez proposer un système de vision permettant d’inspecter une gourde décorée en rotation à l’aide d’une caméra linéaire. La cadence de production est de 5 gourdes en 3 secondes. La gourde fait 25 cm et a un diamètre maximal de φ = 45mm. Le plus petit élément à détecter est de 0.15mm.</p>
+<h3 id="TD-3-:-Application-au-contr%C3%B4le-qualit%C3%A9-d'une-gourde-d%C3%A9cor%C3%A9e">TD-3 : Application au contrôle qualité d'une gourde décorée<a class="anchor-link" href="#TD-3-:-Application-au-contr%C3%B4le-qualit%C3%A9-d'une-gourde-d%C3%A9cor%C3%A9e">¶</a></h3><p>Vous devez proposer un système de vision permettant d’inspecter une gourde décorée en rotation à l’aide d’une caméra linéaire. La cadence de production est de 5 gourdes en 3 secondes. La gourde fait 25 cm de hauteur et a un diamètre maximal de φ = 45 mm. Le plus petit élément à détecter est de 0,15 mm.</p>
 </div>
 </div>
 </div>
@@ -7529,7 +7529,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># variable en mm et en sec</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># variables en mm et en s</span>
 <span class="n">cadence_nb</span> <span class="o">=</span> <span class="mi">5</span>              <span class="c1"># nombre de gourdes (scannées sur 3 secondes)</span>
 <span class="n">cadence_sec</span> <span class="o">=</span> <span class="mi">3</span>             <span class="c1"># 3 secondes</span>
 <span class="n">dim_gourde_mm</span> <span class="o">=</span> <span class="mi">250</span>         <span class="c1"># hauteur de la gourde (25 cm)</span>
@@ -7547,7 +7547,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question 1</strong> : Quel est le périmètre maximal de la gourde</p>
+<p><strong>Question 1</strong> : Quel est le périmètre maximal de la gourde ?</p>
 </div>
 </div>
 </div>
@@ -7686,8 +7686,8 @@ La vitesse de déplacement des éléments de surface est de (km/h): 0.8482300164
 <div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">nb_de_lignes</span> <span class="o">=</span> <span class="n">perimeter_mm</span> <span class="o">/</span> <span class="n">dim_min_element_mm</span>    <span class="c1"># calcul du nombre de lignes nécessaires pour scanner la bouteille en fonction du plus petit élément</span>
-<span class="n">nb_de_lignes</span> <span class="o">*=</span> <span class="n">coef_sec</span>                            <span class="c1"># on multiplie ce nombre de pixels par le facteur de sécurité</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">nb_de_lignes</span> <span class="o">=</span> <span class="n">perimeter_mm</span> <span class="o">/</span> <span class="n">dim_min_element_mm</span>    <span class="c1"># calcul du nombre de lignes nécessaires pour scanner la gourde en fonction du plus petit élément</span>
+<span class="n">nb_de_lignes</span> <span class="o">*=</span> <span class="n">coef_sec</span>                            <span class="c1"># on multiplie ce nombre de lignes par le facteur de sécurité</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Nombre de lignes :"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">nb_de_lignes</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -7714,7 +7714,7 @@ La vitesse de déplacement des éléments de surface est de (km/h): 0.8482300164
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question 5</strong> : Calculer la fréquence F minimale d’acquisition pour la caméra (ou nombre d'images par second).</p>
+<p><strong>Question 5</strong> : Calculer la fréquence F minimale d’acquisition pour la caméra (ou nombre d'images par seconde).</p>
 </div>
 </div>
 </div>
@@ -7727,9 +7727,9 @@ La vitesse de déplacement des éléments de surface est de (km/h): 0.8482300164
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">temps_pour_1_ligne</span> <span class="o">=</span>  <span class="n">temps_de_scan</span> <span class="o">/</span> <span class="n">nb_de_lignes</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Le temps pour scanner une ligne doit être de (en sec):"</span><span class="p">,</span> <span class="n">temps_pour_1_ligne</span><span class="p">)</span>
-<span class="n">fps</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">temps_pour_1_ligne</span><span class="p">)</span>       <span class="c1"># frame per second : calcul du nombre d'images qu'il est possible de prendre en 1 sec.</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Le nombre d'image par seconde (ou fréquence) nécessaire pour maintenir la cadence est de :"</span><span class="p">,</span> <span class="n">fps</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Le temps pour scanner une ligne doit être de (en s) :"</span><span class="p">,</span> <span class="n">temps_pour_1_ligne</span><span class="p">)</span>
+<span class="n">fps</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">temps_pour_1_ligne</span><span class="p">)</span>       <span class="c1"># frame per second : calcul du nombre d'images qu'il est possible de prendre en 1 s.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Le nombre d'images par seconde (ou fréquence) nécessaire pour maintenir la cadence est de :"</span><span class="p">,</span> <span class="n">fps</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7742,8 +7742,8 @@ La vitesse de déplacement des éléments de surface est de (km/h): 0.8482300164
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Le temps pour scanner une ligne doit être de (en sec): 0.00031830988618379065
-Le nombre d'image par seconde (ou fréquence) nécessaire pour maintenir la cadence est de : 3142
+<pre>Le temps pour scanner une ligne doit être de (en s) : 0.00031830988618379065
+Le nombre d'images par seconde (ou fréquence) nécessaire pour maintenir la cadence est de : 3142
 </pre>
 </div>
 </div>
@@ -7756,7 +7756,7 @@ Le nombre d'image par seconde (ou fréquence) nécessaire pour maintenir la cade
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question 6</strong> : Temps d'exposition max ?</p>
+<p><strong>Question 6</strong> : Le temps de transfert d'une ligne est de 15 × 10⁻⁵ s. Quel est le temps d'exposition maximal possible ?</p>
 </div>
 </div>
 </div>
@@ -7770,7 +7770,7 @@ Le nombre d'image par seconde (ou fréquence) nécessaire pour maintenir la cade
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">temps_de_transfert</span> <span class="o">=</span> <span class="mf">15e-5</span>
 <span class="n">temps_expo_max</span> <span class="o">=</span> <span class="n">temps_pour_1_ligne</span> <span class="o">-</span> <span class="n">temps_de_transfert</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Temps d'expo max"</span><span class="p">,</span>  <span class="n">temps_expo_max</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Temps d'exposition max (s) :"</span><span class="p">,</span> <span class="n">temps_expo_max</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7783,7 +7783,7 @@ Le nombre d'image par seconde (ou fréquence) nécessaire pour maintenir la cade
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Temps d'expo max 0.00016830988618379066
+<pre>Temps d'exposition max (s) : 0.00016830988618379066
 </pre>
 </div>
 </div>
@@ -7796,7 +7796,7 @@ Le nombre d'image par seconde (ou fréquence) nécessaire pour maintenir la cade
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question 7</strong> : Trouver une caméra répondant au besoin. (Quelques noms de distributeurs : Basler, Thorlabs, ids-imaging, Keyence, etc.)</p>
+<p><strong>Question 7</strong> : Trouver une caméra répondant au besoin. (Quelques noms de distributeurs : Basler, Thorlabs, IDS Imaging, Keyence, etc.)</p>
 </div>
 </div>
 </div>
@@ -7822,7 +7822,7 @@ Le nombre d'image par seconde (ou fréquence) nécessaire pour maintenir la cade
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question 8</strong> : Calculer le grandissement pour le capteur sélectionné</p>
+<p><strong>Question 8</strong> : Calculer le grandissement pour le capteur sélectionné.</p>
 </div>
 </div>
 </div>
@@ -7834,13 +7834,13 @@ Le nombre d'image par seconde (ou fréquence) nécessaire pour maintenir la cade
 <div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># pour rappel le nombre minimal de pixels calculé était de 3334 pixels, mais rien ne nous empèche de prendre plus si le capteur le permet.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Pour rappel, le nombre minimal de pixels calculé était de 3334 pixels, mais rien ne nous empêche de prendre plus si le capteur le permet.</span>
 
-<span class="n">dim_pixel_mm</span> <span class="o">=</span>  <span class="mi">7</span> <span class="o">/</span> <span class="mi">1000</span>    <span class="c1"># par exemple pour une caméra 4k dont la taille des pixels est de 7µm -&gt; en millimètre 7 / 1000</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Taille des pixels (mm): "</span><span class="p">,</span> <span class="n">dim_pixel_mm</span><span class="p">)</span>
+<span class="n">dim_pixel_mm</span> <span class="o">=</span>  <span class="mi">7</span> <span class="o">/</span> <span class="mi">1000</span>    <span class="c1"># par exemple pour une caméra 4k dont la taille des pixels est de 7 µm -&gt; en millimètres : 7 / 1000</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Taille des pixels (mm) :"</span><span class="p">,</span> <span class="n">dim_pixel_mm</span><span class="p">)</span>
 
-<span class="n">capteur_pixels</span> <span class="o">=</span> <span class="mi">4000</span>   <span class="c1"># en 4k le capteur à 4096 pixels. On peut prendre 4000 pour se laisser une marge d'erreur (en cas de vibrations, positionnement de la caméra etc...).</span>
-<span class="n">grandissement</span> <span class="o">=</span>  <span class="p">(</span><span class="n">dim_pixel_mm</span><span class="o">*</span><span class="n">capteur_pixels</span><span class="p">)</span> <span class="o">/</span> <span class="n">dim_gourde_mm</span>
+<span class="n">capteur_pixels</span> <span class="o">=</span> <span class="mi">4000</span>   <span class="c1"># en 4k le capteur a 4096 pixels. On peut prendre 4000 pour se laisser une marge d'erreur (en cas de vibrations, positionnement de la caméra, etc.).</span>
+<span class="n">grandissement</span> <span class="o">=</span>  <span class="p">(</span><span class="n">dim_pixel_mm</span> <span class="o">*</span> <span class="n">capteur_pixels</span><span class="p">)</span> <span class="o">/</span> <span class="n">dim_gourde_mm</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Le grandissement pour </span><span class="si">{}</span><span class="s2"> pixels est de : </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">capteur_pixels</span><span class="p">,</span> <span class="n">grandissement</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -7854,7 +7854,7 @@ Le nombre d'image par seconde (ou fréquence) nécessaire pour maintenir la cade
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Taille des pixels (mm):  0.007
+<pre>Taille des pixels (mm) : 0.007
 Le grandissement pour 4000 pixels est de : 0.112
 </pre>
 </div>
@@ -7868,7 +7868,7 @@ Le grandissement pour 4000 pixels est de : 0.112
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question 9</strong> : Calculer la distance de travail de la caméra pour les focales 6mm, 8mm et 12mm</p>
+<p><strong>Question 9</strong> : Calculer la distance de travail de la caméra pour les focales 6 mm, 8 mm et 12 mm. La distance maximale disponible est de 10 cm : choisir la meilleure focale.</p>
 </div>
 </div>
 </div>
@@ -7880,16 +7880,17 @@ Le grandissement pour 4000 pixels est de : 0.112
 <div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1">#OA = f * (1/grandissement + 1)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># OA = f * (1/grandissement + 1)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">distance_de_travail</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">grandissement</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">focale</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">grandissement</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">focale</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">grandissement</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">print_distance_de_travail</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">grandissement</span><span class="p">):</span>
     <span class="n">dist</span> <span class="o">=</span> <span class="n">distance_de_travail</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">grandissement</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Pour la focale </span><span class="si">{}</span><span class="s2">, la distance de travail est de (mm) : </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">dist</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Pour la focale </span><span class="si">{}</span><span class="s2"> mm, la distance de travail est de (mm) : </span><span class="si">{:.2f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">dist</span><span class="p">))</span>
 
 <span class="k">for</span> <span class="n">focale</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">]:</span>
     <span class="n">print_distance_de_travail</span><span class="p">(</span><span class="n">focale</span><span class="p">,</span> <span class="n">grandissement</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"La distance maximale étant de 100 mm (10 cm), la meilleure focale est 8 mm (79,43 mm &lt; 100 mm)."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7902,9 +7903,10 @@ Le grandissement pour 4000 pixels est de : 0.112
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Pour la focale 6, la distance de travail est de (mm) : 59.57142857142857
-Pour la focale 8, la distance de travail est de (mm) : 79.42857142857143
-Pour la focale 12, la distance de travail est de (mm) : 119.14285714285714
+<pre>Pour la focale 6 mm, la distance de travail est de (mm) : 59.57
+Pour la focale 8 mm, la distance de travail est de (mm) : 79.43
+Pour la focale 12 mm, la distance de travail est de (mm) : 119.14
+La distance maximale étant de 100 mm (10 cm), la meilleure focale est 8 mm (79,43 mm &lt; 100 mm).
 </pre>
 </div>
 </div>
@@ -7917,7 +7919,7 @@ Pour la focale 12, la distance de travail est de (mm) : 119.14285714285714
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question 10</strong> : Vous faites un premier test avec un temps d’exposition de valeur Ti = 3×10⁻⁴. La valeur maximale de l’image est alors de 45. En supposant que la réponse de la caméra est linéaire de combien vous devez augmenter le temps d’exposition pour exploiter la dynamique complète du capteur 8 bits.</p>
+<p><strong>Question 10</strong> : Vous faites un premier test avec un temps d’exposition de valeur Ti = 1,5 × 10⁻⁴ s. La valeur maximale de l’image est alors de 45. En supposant que la réponse de la caméra est linéaire, de combien devez-vous augmenter le temps d’exposition pour exploiter la dynamique complète du capteur 8 bits ?</p>
 </div>
 </div>
 </div>
@@ -7929,13 +7931,17 @@ Pour la focale 12, la distance de travail est de (mm) : 119.14285714285714
 <div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">ti</span> <span class="o">=</span> <span class="mf">1.5e-4</span>    
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">ti</span> <span class="o">=</span> <span class="mf">1.5e-4</span>
 <span class="n">ti_valeur</span> <span class="o">=</span> <span class="mi">45</span>
 <span class="n">max_8bit</span> <span class="o">=</span> <span class="mi">255</span>
 
-<span class="n">ti_max_dynamique</span> <span class="o">=</span> <span class="n">ti</span> <span class="o">*</span> <span class="n">max_8bit</span> <span class="o">/</span> <span class="n">ti_valeur</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Pour exploiter complètement la dynamique le temps d'exposition doit être de : "</span><span class="p">,</span> <span class="n">ti_max_dynamique</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Temps d'exposition max :"</span><span class="p">,</span> <span class="n">temps_expo_max</span><span class="p">)</span>
+<span class="n">facteur</span> <span class="o">=</span> <span class="n">max_8bit</span> <span class="o">/</span> <span class="n">ti_valeur</span>
+<span class="n">ti_max_dynamique</span> <span class="o">=</span> <span class="n">ti</span> <span class="o">*</span> <span class="n">facteur</span>
+<span class="n">augmentation_ti</span> <span class="o">=</span> <span class="n">ti_max_dynamique</span> <span class="o">-</span> <span class="n">ti</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Facteur multiplicatif nécessaire : </span><span class="si">{:.2f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">facteur</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pour exploiter complètement la dynamique, le temps d'exposition doit être de (s) :"</span><span class="p">,</span> <span class="n">ti_max_dynamique</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Soit une augmentation de (s) :"</span><span class="p">,</span> <span class="n">augmentation_ti</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Temps d'exposition max autorisé par la cadence (s) :"</span><span class="p">,</span> <span class="n">temps_expo_max</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7948,8 +7954,10 @@ Pour la focale 12, la distance de travail est de (mm) : 119.14285714285714
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Pour exploiter complètement la dynamique le temps d'exposition doit être de :  0.00085
-Temps d'exposition max : 0.00016830988618379066
+<pre>Facteur multiplicatif nécessaire : 5.67
+Pour exploiter complètement la dynamique, le temps d'exposition doit être de (s) : 0.00085
+Soit une augmentation de (s) : 0.0007
+Temps d'exposition max autorisé par la cadence (s) : 0.00016830988618379066
 </pre>
 </div>
 </div>
@@ -7962,8 +7970,7 @@ Temps d'exposition max : 0.00016830988618379066
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question 11</strong> : Est-ce qu’il est possible d’exploiter complètement la dynamique du capteur tout en
-respectant les cadences de production ? Si non, proposer une solution.</p>
+<p><strong>Question 11</strong> : Est-il possible d’exploiter complètement la dynamique du capteur tout en respectant les cadences de production ? Si non, proposez une solution.</p>
 </div>
 </div>
 </div>

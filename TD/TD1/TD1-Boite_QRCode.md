@@ -34,12 +34,12 @@ Suite à vos demandes, voici les informations obtenues pour dimensionner une cam
 | QR Code V2 (2 × 2 cm, grille 25 × 25) | <img src="images/qr-code.png" alt="QR Code" width="120"> |
 
 1. **Informations sur les boîtes à scanner :**
-   - boîte de dimensions : 40 × 30 cm²
+   - boîte de dimensions : 40 × 30 cm
    - les boîtes avancent sur le tapis roulant suivant la longueur de 40 cm
    - la distance entre deux boîtes sur le tapis est de 5 cm
 
 2. **Informations sur le QR Code :**
-   - le QR Code V2 a une dimension de 2 × 2 cm²
+   - le QR Code V2 a une dimension de 2 × 2 cm
    - la grille d'encodage du QR Code est de 25 × 25 éléments
 
 3. **Informations de production :**

@@ -29,7 +29,7 @@ import numpy as np
 # ### 2. Lecture d'une image en niveaux de gris
 # 
 # 1. Consultez la documentation de la fonction `cv2.imread` d'OpenCV.
-# 2. Utilisez la fonction `cv2.imread` pour lire l'image située à `"../images/fruits.jpg"` en mode niveaux de gris, en utilisant le paramètre `cv2.IMREAD_GRAYSCALE`.
+# 2. Utilisez la fonction `cv2.imread` pour lire l'image située à `"images/fruits.jpg"` en mode niveaux de gris, en utilisant le paramètre `cv2.IMREAD_GRAYSCALE`.
 # 3. Affichez les dimensions de l'image à l'aide de l'attribut `.shape` et identifiez les indices correspondant aux lignes et colonnes.
 # 
 
@@ -44,7 +44,7 @@ import numpy as np
 # %% [markdown]
 # ### 4. Image en couleur
 # 
-# 1. Utilisez la fonction `cv2.imread` pour lire l'image située à `"../images/fruits.jpg"` avec le paramètre `cv2.IMREAD_UNCHANGED`.
+# 1. Utilisez la fonction `cv2.imread` pour lire l'image située à `"images/fruits.jpg"` avec le paramètre `cv2.IMREAD_UNCHANGED`.
 # 2. Affichez les dimensions de l'image à l'aide de l'attribut `.shape` et identifiez les indices correspondant aux lignes, colonnes et canaux de couleur.
 # 3. Affichez l'image en couleur en utilisant la fonction `implot`.
 # 4. Recherchez des informations sur les différents encodages des images en couleur sur un ordinateur (par exemple : RGB, BGR, LAB, HSV, etc.).
@@ -121,9 +121,12 @@ def imshow_cv(image, winname='Image OpenCV', swapBR=False):
 # fonction pour ajouter artificiellement du bruit à une image
 def add_noise(img, mean = 0, stddev = 36, threshold = None):
     noise = np.zeros(img.shape, np.uint8)
-    cv2.randn(noise, np.asarray([mean, mean, mean]), np.asarray([stddev, stddev, stddev]))
-    if threshold:
-        noise = np.where(noise>threshold, noise, 0)
+    if img.ndim == 3:
+        cv2.randn(noise, (mean,) * img.shape[2], (stddev,) * img.shape[2])
+    else:
+        cv2.randn(noise, mean, stddev)
+    if threshold is not None:
+        noise = np.where(noise > threshold, noise, 0)
     noisy_img = cv2.add(img, noise)
     return noisy_img
 
@@ -211,7 +214,7 @@ def add_noise(img, mean = 0, stddev = 36, threshold = None):
 # %% [markdown]
 # ### 21. Application à la détection de défauts : contrôle d'ébréchure
 # 
-# 1. Chargez l'image `"../images/controle-ébrechure.jpg"` et l'image `"../images/controle-ébrechure_2.jpg"`.
+# 1. Chargez l'image `"images/controle-ebrechure.jpg"` et l'image `"images/controle-ebrechure_2.jpg"`.
 # 2. Effectuez la différence entre ces deux images.
 # 3. Appliquez un seuillage sur la différence des deux images.
 # 4. Comptez le nombre de pixels non nuls dans l'image seuillée à l'aide de la fonction `cv2.countNonZero`.
