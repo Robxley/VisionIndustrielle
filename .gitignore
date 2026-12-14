@@ -1,5 +1,15 @@
-slides/~$Vision industrielle.pptx
-/TD-corr
-/env_opencv
-/details/.vs
+# Dossiers générés et environnements
 /release
+/.venv
+/env_opencv
+/opencv_env
+/TD-corr
+
+# Cache Python et éditeurs
+__pycache__/
+*.py[cod]
+.vs/
+.ipynb_checkpoints/
+
+# Fichiers temporaires Office
+~$*
