@@ -44,6 +44,12 @@ DIR_CORRECTIONS = REL / "2_Corrections"
 ZIP_ENONCES = REL / "VisionIndustrielle_Enonces.zip"
 ZIP_COMPLET = REL / "VisionIndustrielle_Enonces_et_Corrections.zip"
 
+DIR_EVAL_ROOT = REL / "Evaluations"
+DIR_EVAL_ENONCES = DIR_EVAL_ROOT / "1_Enonces"
+DIR_EVAL_CORRECTIONS = DIR_EVAL_ROOT / "2_Corrections"
+ZIP_EVAL_ENONCES = DIR_EVAL_ROOT / "Evaluations_Enonces.zip"
+ZIP_EVAL_COMPLET = DIR_EVAL_ROOT / "Evaluations_Enonces_et_Corrections.zip"
+
 EDGE_CANDIDATES = [
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
     Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
@@ -326,15 +332,19 @@ def zip_directory(src_dir: Path, zip_path: Path, root_folder_name: str) -> None:
     print(f"  [ZIP]  {zip_path.relative_to(ROOT)} ({zip_path.stat().st_size // 1024} Ko)")
 
 
-def zip_merged_complete(enonces_dir: Path, corrections_dir: Path, zip_path: Path) -> None:
-    """Crée une archive unique où énoncés et corrections sont réunis dans chaque dossier TD."""
+def zip_merged_complete(
+    enonces_dir: Path,
+    corrections_dir: Path,
+    zip_path: Path,
+    root_name: str = "VisionIndustrielle_Complet",
+) -> None:
+    """Crée une archive unique où énoncés et corrections sont réunis dans chaque dossier."""
     if not enonces_dir.exists() and not corrections_dir.exists():
         print(f"  [SKIP] Aucun contenu à archiver dans {zip_path.name}.")
         return
     if zip_path.exists():
         zip_path.unlink()
     written: set[str] = set()
-    root_name = "VisionIndustrielle_Complet"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for base in (enonces_dir, corrections_dir):
             if not base.exists():
@@ -508,35 +518,80 @@ def build_tp(ctx: BuildContext) -> None:
     )
 
 
+def build_eval1(ctx: BuildContext) -> None:
+    out = DIR_EVAL_ENONCES / "Eval_01"
+    reset_dir(out)
+    md_to_pdf(
+        ROOT / "evaluations/Eval_01/enonce/Eval_01.md",
+        out / "Eval_01.pdf",
+        "Évaluation Vision industrielle — Sujet 1",
+        ctx.edge,
+        ctx.tmp_dir,
+    )
+
+
+def build_eval1_c(ctx: BuildContext) -> None:
+    out = DIR_EVAL_CORRECTIONS / "Eval_01"
+    reset_dir(out)
+    build_from_py(ROOT / "evaluations/Eval_01/correction/Eval_01_correction.py", out, execute=True)
+
+
+def build_eval2(ctx: BuildContext) -> None:
+    out = DIR_EVAL_ENONCES / "Eval_02"
+    reset_dir(out)
+    md_to_pdf(
+        ROOT / "evaluations/Eval_02/enonce/Eval_02.md",
+        out / "Eval_02.pdf",
+        "Évaluation Vision industrielle — Sujet 2",
+        ctx.edge,
+        ctx.tmp_dir,
+    )
+
+
+def build_eval2_c(ctx: BuildContext) -> None:
+    out = DIR_EVAL_CORRECTIONS / "Eval_02"
+    reset_dir(out)
+    build_from_py(ROOT / "evaluations/Eval_02/correction/Eval_02_correction.py", out, execute=True)
+
+
 # Registre ordonné des cibles atomiques
 ATOMIC_TARGETS: dict[str, tuple[str, str, Callable[[BuildContext], None]]] = {
     # clé: (catégorie, description, fonction)
-    "COURS":   ("enonce",     "Support de cours (Vision industrielle.pptx -> PDF)", build_cours),
-    "INSTALL": ("enonce",     "Guide d'installation HTML + script PowerShell",      build_install),
-    "TD1":     ("enonce",     "Énoncé TD1 (PDF)",                                   build_td1),
-    "TD1-C":   ("correction", "Correction TD1 (.py, .ipynb exécuté, .html)",        build_td1_c),
-    "TD2":     ("enonce",     "Énoncé TD2 (PDF)",                                   build_td2),
-    "TD2-C":   ("correction", "Correction TD2 (.py, .ipynb exécuté, .html)",        build_td2_c),
-    "TD3":     ("enonce",     "Énoncé TD3 (PDF)",                                   build_td3),
-    "TD3-C":   ("correction", "Correction TD3 (.py, .ipynb exécuté, .html)",        build_td3_c),
-    "TD4":     ("enonce",     "Énoncé TD4 (PDF, squelette .py/.ipynb/.html, images)", build_td4),
-    "TD4-C":   ("correction", "Correction TD4 (.py, .ipynb exécuté, .html)",        build_td4_c),
-    "TD5":     ("enonce",     "Énoncé TD5 (PDF, squelette .py/.ipynb/.html)",       build_td5),
-    "TD5-C":   ("correction", "Correction TD5 (.py, .ipynb, .html)",                build_td5_c),
-    "TP":      ("enonce",     "Énoncé TP Asyril EYE+ (PDF)",                        build_tp),
+    "COURS":   ("enonce",          "Support de cours (Vision industrielle.pptx -> PDF)", build_cours),
+    "INSTALL": ("enonce",          "Guide d'installation HTML + script PowerShell",      build_install),
+    "TD1":     ("enonce",          "Énoncé TD1 (PDF)",                                   build_td1),
+    "TD1-C":   ("correction",      "Correction TD1 (.py, .ipynb exécuté, .html)",        build_td1_c),
+    "TD2":     ("enonce",          "Énoncé TD2 (PDF)",                                   build_td2),
+    "TD2-C":   ("correction",      "Correction TD2 (.py, .ipynb exécuté, .html)",        build_td2_c),
+    "TD3":     ("enonce",          "Énoncé TD3 (PDF)",                                   build_td3),
+    "TD3-C":   ("correction",      "Correction TD3 (.py, .ipynb exécuté, .html)",        build_td3_c),
+    "TD4":     ("enonce",          "Énoncé TD4 (PDF, squelette .py/.ipynb/.html, images)", build_td4),
+    "TD4-C":   ("correction",      "Correction TD4 (.py, .ipynb exécuté, .html)",        build_td4_c),
+    "TD5":     ("enonce",          "Énoncé TD5 (PDF, squelette .py/.ipynb/.html)",       build_td5),
+    "TD5-C":   ("correction",      "Correction TD5 (.py, .ipynb, .html)",                build_td5_c),
+    "TP":      ("enonce",          "Énoncé TP Asyril EYE+ (PDF)",                        build_tp),
+    "EVAL1":   ("eval_enonce",     "Énoncé Évaluation 1 (PDF, isolé dans release/Evaluations/)", build_eval1),
+    "EVAL1-C": ("eval_correction", "Correction Évaluation 1 (.py, .ipynb exécuté, .html)",       build_eval1_c),
+    "EVAL2":   ("eval_enonce",     "Énoncé Évaluation 2 (PDF, isolé dans release/Evaluations/)", build_eval2),
+    "EVAL2-C": ("eval_correction", "Correction Évaluation 2 (.py, .ipynb exécuté, .html)",       build_eval2_c),
 }
 
 ENONCE_KEYS = [k for k, (cat, _, _) in ATOMIC_TARGETS.items() if cat == "enonce"]
 CORRECTION_KEYS = [k for k, (cat, _, _) in ATOMIC_TARGETS.items() if cat == "correction"]
+EVAL_ENONCE_KEYS = [k for k, (cat, _, _) in ATOMIC_TARGETS.items() if cat == "eval_enonce"]
+EVAL_CORRECTION_KEYS = [k for k, (cat, _, _) in ATOMIC_TARGETS.items() if cat == "eval_correction"]
 
 GROUP_ALIASES: dict[str, tuple[str, list[str]]] = {
-    "ALL":         ("Tout générer : tous les énoncés + toutes les corrections", ENONCE_KEYS + CORRECTION_KEYS),
+    "ALL":         ("Tout le cours et les TD (hors évaluations)",                 ENONCE_KEYS + CORRECTION_KEYS),
     "ALL-E":       ("Tous les énoncés uniquement (COURS, INSTALL, TD1..TD5, TP)", ENONCE_KEYS),
-    "ENONCES":     ("Alias de ALL-E", ENONCE_KEYS),
-    "ALL-C":       ("Toutes les corrections uniquement (TD1-C..TD5-C)", CORRECTION_KEYS),
-    "CORRECTIONS": ("Alias de ALL-C", CORRECTION_KEYS),
-    "ASYRIL":      ("Alias de TP", ["TP"]),
-    "ZIP":         ("Recréer uniquement les archives .zip depuis release/", []),
+    "ENONCES":     ("Alias de ALL-E",                                             ENONCE_KEYS),
+    "ALL-C":       ("Toutes les corrections TD uniquement (TD1-C..TD5-C)",        CORRECTION_KEYS),
+    "CORRECTIONS": ("Alias de ALL-C",                                             CORRECTION_KEYS),
+    "ASYRIL":      ("Alias de TP",                                                ["TP"]),
+    "EVAL":        ("Énoncés d'évaluations uniquement (EVAL1, EVAL2)",            EVAL_ENONCE_KEYS),
+    "EVAL-C":      ("Corrections d'évaluations uniquement (EVAL1-C, EVAL2-C)",    EVAL_CORRECTION_KEYS),
+    "EVAL-ALL":    ("Énoncés + corrections des évaluations (isolés dans release/Evaluations/)", EVAL_ENONCE_KEYS + EVAL_CORRECTION_KEYS),
+    "ZIP":         ("Recréer uniquement les archives .zip depuis release/",       []),
 }
 
 
@@ -640,6 +695,8 @@ def main() -> None:
 
     has_enonce = any(ATOMIC_TARGETS[t][0] == "enonce" for t in tasks)
     has_correction = any(ATOMIC_TARGETS[t][0] == "correction" for t in tasks)
+    has_eval_enonce = any(ATOMIC_TARGETS[t][0] == "eval_enonce" for t in tasks)
+    has_eval_correction = any(ATOMIC_TARGETS[t][0] == "eval_correction" for t in tasks)
 
     with tempfile.TemporaryDirectory() as td:
         ctx = BuildContext(tmp_dir=Path(td), skip_pptx=args.skip_pptx)
@@ -654,7 +711,13 @@ def main() -> None:
                 zip_directory(DIR_ENONCES, ZIP_ENONCES, "VisionIndustrielle_Enonces")
             if force_zip or has_enonce or has_correction:
                 print("[ZIP] Mise à jour de VisionIndustrielle_Enonces_et_Corrections.zip...")
-                zip_merged_complete(DIR_ENONCES, DIR_CORRECTIONS, ZIP_COMPLET)
+                zip_merged_complete(DIR_ENONCES, DIR_CORRECTIONS, ZIP_COMPLET, "VisionIndustrielle_Complet")
+            if (force_zip and DIR_EVAL_ENONCES.exists()) or has_eval_enonce:
+                print("[ZIP] Mise à jour de Evaluations_Enonces.zip...")
+                zip_directory(DIR_EVAL_ENONCES, ZIP_EVAL_ENONCES, "Evaluations_Enonces")
+            if (force_zip and (DIR_EVAL_ENONCES.exists() or DIR_EVAL_CORRECTIONS.exists())) or has_eval_enonce or has_eval_correction:
+                print("[ZIP] Mise à jour de Evaluations_Enonces_et_Corrections.zip...")
+                zip_merged_complete(DIR_EVAL_ENONCES, DIR_EVAL_CORRECTIONS, ZIP_EVAL_COMPLET, "Evaluations_Complet")
 
     print("\nBuild release/ terminé avec succès !")
 

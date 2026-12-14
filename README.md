@@ -34,7 +34,13 @@ VisionIndustrielle/
 │   └── TP_Asyril_EYE+/
 │       ├── enonce/                        # Asyril_eye+.docx
 │       └── Domino/                        # Programme robot Universal Robots UR3e
-└── evaluations/                           # Sujets et corrigés d'évaluations (jamais exportés)
+└── evaluations/                           # Évaluations (isolées dans release/Evaluations/)
+    ├── Eval_01/
+    │   ├── enonce/                        # Eval_01.md, Eval_01.docx, images/
+    │   └── correction/                    # Eval_01_correction.py
+    └── Eval_02/
+        ├── enonce/                        # Eval_02.md, Eval_02.docx, images/
+        └── correction/                    # Eval_02_correction.py
 ```
 
 > **Principe de source unique** : les scripts `.py` au format cellules (`# %%`) constituent la seule source de code versionnée sous Git. Les notebooks `.ipynb`, les rendus `.html` et les `.pdf` sont générés automatiquement dans `release/` (dossier ignoré par Git) afin d'éviter toute désynchronisation.
@@ -107,7 +113,10 @@ pip install jupyter nbconvert nbclient opencv-python matplotlib lxml mistune pyt
 | `TD4` / `TD4-C` | Énoncé / Correction | TD4 — Traitement d'image avec OpenCV (+ `images/`) |
 | `TD5` / `TD5-C` | Énoncé / Correction | TD5 — Analyse vidéo par soustraction de fond |
 | `TP` *(alias `ASYRIL`)* | Énoncé | TP Asyril EYE+ (PDF avec captures) |
-| `ALL` | Groupe | Tout générer (`ALL-E` + `ALL-C`) |
+| `EVAL1` / `EVAL1-C` | Éval | Sujet 1 (PDF) / Correction 1 (`.py`, `.ipynb`, `.html`) |
+| `EVAL2` / `EVAL2-C` | Éval | Sujet 2 (PDF) / Correction 2 (`.py`, `.ipynb`, `.html`) |
+| `EVAL` / `EVAL-C` / `EVAL-ALL` | Groupe | Énoncés, corrections ou tout le dossier `release/Evaluations/` (jamais inclus dans `ALL`) |
+| `ALL` | Groupe | Tout générer pour le cours et les TD (`ALL-E` + `ALL-C`, hors évaluations) |
 | `ALL-E` *(alias `ENONCES`)* | Groupe | Tous les énoncés uniquement |
 | `ALL-C` *(alias `CORRECTIONS`)* | Groupe | Toutes les corrections uniquement |
 | `ZIP` | Archive | Recrée uniquement les archives `.zip` à partir de `release/` |
